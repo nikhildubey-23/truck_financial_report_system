@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold text-body-emphasis">Truck Management System</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            Welcome to your truck record management dashboard. Here you can manage trucks, track expenses and revenue, and view detailed reports.
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/trucks" class="btn btn-primary btn-lg px-4 gap-3">Manage Trucks</a>
+            <a href="/report/download" class="btn btn-outline-secondary btn-lg px-4">Download Report</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Trucks</h5>
+                <p class="card-text fs-4">{{ stats.total_trucks }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Expenses this Month</h5>
+                <p class="card-text fs-4">₹{{ stats.total_expenses | round(2) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Revenue this Month</h5>
+                <p class="card-text fs-4">₹{{ stats.total_revenue | round(2) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

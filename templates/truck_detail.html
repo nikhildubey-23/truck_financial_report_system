@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-0">Truck: {{ truck.truck_number }}</h1>
+        <p class="lead mb-0">Driver: {{ truck.driver_name }}</p>
+    </div>
+    <a href="{{ url_for('manage_trucks') }}" class="btn btn-secondary">Back to All Trucks</a>
+</div>
+
+
+<!-- Accordion for Adding Records -->
+<div class="accordion mb-4" id="addRecordsAccordion">
+    <!-- Add Fuel Log Form -->
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFuel">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFuel" aria-expanded="false" aria-controls="collapseFuel">
+                Add Fuel Log (Petrol ka Kharcha)
+            </button>
+        </h2>
+        <div id="collapseFuel" class="accordion-collapse collapse" aria-labelledby="headingFuel" data-bs-parent="#addRecordsAccordion">
+            <div class="accordion-body">
+                <form method="POST" action="{{ url_for('add_fuel', truck_id=truck.id) }}">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="date" class="form-label">Date</label>
+                            <input type="date" class="form-control" name="date" required value="{{ today.isoformat() }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="amount_given" class="form-label">Amount Given (Kitna Paisa Diya)</label>
+                            <input type="number" step="0.01" class="form-control" name="amount_given" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="fuel_litres" class="form-label">Fuel (Litres)</label>
+                            <input type="number" step="0.01" class="form-control" name="fuel_litres">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="odometer_start" class="form-label">Odometer Start Reading</label>
+                            <input type="number" step="0.01" class="form-control" name="odometer_start">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="odometer_end" class="form-label">Odometer End Reading</label>
+                            <input type="number" step="0.01" class="form-control" name="odometer_end">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="given_by" class="form-label">Petrol Money Given By</label>
+                            <select class="form-select" name="given_by">
+                                <option>Owner</option>
+                                <option>Manager</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bank_name" class="form-label">Bank Name</label>
+                            <input type="text" class="form-control" name="bank_name" placeholder="e.g., HDFC, ICICI">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Add Fuel Log</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add General Expense Form -->
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingExpense">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExpense" aria-expanded="false" aria-controls="collapseExpense">
+                Add Other Expense (Salary, EMI, Maintenance)
+            </button>
+        </h2>
+        <div id="collapseExpense" class="accordion-collapse collapse" aria-labelledby="headingExpense" data-bs-parent="#addRecordsAccordion">
+            <div class="accordion-body">
+                <form method="POST" action="{{ url_for('add_expense', truck_id=truck.id) }}">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="date" class="form-label">Date</label>
+                            <input type="date" class="form-control" name="date" required value="{{ today.isoformat() }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="expense_type" class="form-label">Expense Type</label>
+                            <select class="form-select" name="expense_type">
+                                <option>Salary</option>
+                                <option>EMI</option>
+                                <option>Maintenance</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="amount" class="form-label">Amount</label>
+                            <input type="number" step="0.01" class="form-control" name="amount" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="description" class="form-label">Description</label>
+                            <input type="text" class="form-control" name="description" placeholder="Details about the expense...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Add Expense</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Revenue Form -->
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingRevenue">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRevenue" aria-expanded="false" aria-controls="collapseRevenue">
+                Add Revenue (Bhaada / Freight)
+            </button>
+        </h2>
+        <div id="collapseRevenue" class="accordion-collapse collapse" aria-labelledby="headingRevenue" data-bs-parent="#addRecordsAccordion">
+            <div class="accordion-body">
+                 <form method="POST" action="{{ url_for('add_revenue', truck_id=truck.id) }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="date" class="form-label">Date</label>
+                            <input type="date" class="form-control" name="date" required value="{{ today.isoformat() }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="amount" class="form-label">Amount</label>
+                            <input type="number" step="0.01" class="form-control" name="amount" required>
+                        </div>
+                         <div class="col-12">
+                            <label for="source" class="form-label">Source</label>
+                            <input type="text" class="form-control" name="source" placeholder="e.g., Trip from Pune to Mumbai">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Add Revenue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Tabs for viewing records -->
+<ul class="nav nav-tabs" id="recordTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="fuel-tab" data-bs-toggle="tab" data-bs-target="#fuel" type="button" role="tab" aria-controls="fuel" aria-selected="true">Fuel Logs</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="expenses-tab" data-bs-toggle="tab" data-bs-target="#expenses" type="button" role="tab" aria-controls="expenses" aria-selected="false">Other Expenses</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="revenues-tab" data-bs-toggle="tab" data-bs-target="#revenues" type="button" role="tab" aria-controls="revenues" aria-selected="false">Revenues</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="recordTabsContent">
+    <!-- Fuel Logs Table -->
+    <div class="tab-pane fade show active" id="fuel" role="tabpanel" aria-labelledby="fuel-tab">
+        <div class="card card-body">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount Given</th>
+                        <th>Distance (km)</th>
+                        <th>Mileage (km/₹)</th>
+                        <th>Given By</th>
+                        <th>Bank Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in truck.fuel_logs %}
+                    <tr>
+                        <td>{{ log.date.strftime('%d-%b-%Y') }}</td>
+                        <td>₹{{ "%.2f"|format(log.amount_given) }}</td>
+                        <td>{{ "%.1f"|format(log.distance_covered) if log.distance_covered is not none else 'N/A' }}</td>
+                        <td>
+                            {% if log.distance_covered and log.amount_given > 0 %}
+                                {{ "%.2f"|format(log.distance_covered / log.amount_given) }} km/₹
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ log.given_by }}</td>
+                        <td>{{ log.bank_name }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center">No fuel logs found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Other Expenses Table -->
+    <div class="tab-pane fade" id="expenses" role="tabpanel" aria-labelledby="expenses-tab">
+        <div class="card card-body">
+            <table class="table table-sm">
+                 <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in truck.expenses %}
+                    <tr>
+                        <td>{{ expense.date.strftime('%d-%b-%Y') }}</td>
+                        <td>{{ expense.expense_type }}</td>
+                        <td>₹{{ "%.2f"|format(expense.amount) }}</td>
+                        <td>{{ expense.description }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center">No other expenses found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Revenues Table -->
+    <div class="tab-pane fade" id="revenues" role="tabpanel" aria-labelledby="revenues-tab">
+        <div class="card card-body">
+            <table class="table table-sm">
+                 <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for revenue in truck.revenues %}
+                    <tr>
+                        <td>{{ revenue.date.strftime('%d-%b-%Y') }}</td>
+                        <td>₹{{ "%.2f"|format(revenue.amount) }}</td>
+                        <td>{{ revenue.source }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" class="text-center">No revenues found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

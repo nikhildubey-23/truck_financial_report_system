@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Manage Trucks</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        Add a New Truck
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('manage_trucks') }}">
+            <div class="row">
+                <div class="col-md-5 mb-2">
+                    <label for="truck_number" class="form-label">Truck Number</label>
+                    <input type="text" class="form-control" id="truck_number" name="truck_number" placeholder="e.g., MH-12 AB-1234" required>
+                </div>
+                <div class="col-md-5 mb-2">
+                    <label for="driver_name" class="form-label">Driver's Name</label>
+                    <input type="text" class="form-control" id="driver_name" name="driver_name" placeholder="e.g., Suresh Kumar">
+                </div>
+                <div class="col-md-2 d-flex align-items-end mb-2">
+                    <button type="submit" class="btn btn-primary w-100">Add Truck</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        Search Trucks
+    </div>
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('manage_trucks') }}">
+            <div class="input-group">
+                <input type="text" class="form-control" name="search" placeholder="Search by Truck Number or Driver Name..." value="{{ request.args.get('search', '') }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+                <a href="{{ url_for('manage_trucks') }}" class="btn btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2 class="mb-3">
+    {% if request.args.get('search') %}
+        Search Results for "{{ request.args.get('search') }}"
+    {% else %}
+        All Trucks
+    {% endif %}
+</h2>
+<div class="card">
+    <div class="card-body">
+        {% if trucks %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Truck Number</th>
+                        <th scope="col">Driver Name</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for truck in trucks %}
+                    <tr>
+                        <th scope="row">{{ loop.index }}</th>
+                        <td>{{ truck.truck_number }}</td>
+                        <td>{{ truck.driver_name }}</td>
+                        <td>
+                            <a href="{{ url_for('truck_detail', truck_id=truck.id) }}" class="btn btn-sm btn-info">Details</a>
+                            <!-- Future actions like Edit/Delete -->
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-center">No trucks found. Please add a truck using the form above.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
